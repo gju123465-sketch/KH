@@ -185,106 +185,27 @@ select {
 <script>
 
 // 선수 목록
+
 const lineup = [
-  "권혁빈",
-  "김건희",
-  "김경록",
-  "김대승",
-  "김동규",
-  "김동욱",
-  "김동헌",
-  "김동혁",
-  "김민서",
-  "김민준",
-  "김서준",
-  "김선기",
-  "김성민",
-  "김성진",
-  "김시앙",
-  "김웅빈",
-  "김유빈",
-  "김윤하",
-  "김인범",
-  "김재웅",
-  "김재현",
-  "김정현",
-  "김주영",
-  "김지석",
-  "김지성",
-  "김태언",
-  "김태진",
-  "김해찬",
-  "데이비슨",
-  "박성빈",
-  "박세준",
-  "박수종",
-  "박병호",
-  "박정훈",
-  "박주홍",
-  "박준건",
-  "박준현",
-  "박지성",
-  "박진형",
-  "박찬혁",
-  "박채울",
-  "박한결",
-  "배동현",
-  "배정호",
-  "백진수",
-  "서건창",
-  "서유신",
-  "손현기",
-  "손힘찬",
-  "송지후",
-  "안우진",
-  "안치홍",
-  "알칸타라",
-  "양현종",
-  "어준서",
-  "여동욱",
-  "염승원",
-  "오석주",
-  "원성준",
-  "원종현",
-  "유정택",
-  "유토",
-  "윤석원",
-  "윤현",
-  "이강준",
-  "이명종",
-  "이승호",
-  "이원영",
-  "이주형",
-  "이준우",
-  "이태양",
-  "이태준",
-  "이형종",
-  "임병욱",
-  "임진묵",
-  "장재영",
-  "전준표",
-  "전태현",
-  "정다훈",
-  "정세영",
-  "정현우",
-  "조영건",
-  "조희성",
-  "주성원",
-  "주승빈",
-  "주승우",
-  "최용하",
-  "최우준",
-  "최재영",
-  "최주환",
-  "최현우",
-  "추재현",
-  "하영민",
-  "하현승",
-  "한민우",
-  "현빈"
+  "권혁빈","김건희","김경록","김대승","김동규","김동욱",
+  "김동헌","김동혁","김민서","김민준","김서준","김선기",
+  "김성민","김성진","김시앙","김웅빈","김유빈","김윤하",
+  "김인범","김재웅","김재현","김정현","김주영","김지석",
+  "김지성","김태언","김태진","김해찬","데이비슨","박성빈",
+  "박세준","박수종","박병호","박정훈","박주홍","박준건",
+  "박준현","박지성","박진형","박찬혁","박채울","박한결",
+  "배동현","배정호","백진수","서건창","서유신","손현기",
+  "손힘찬","송지후","안우진","안치홍","알칸타라","양현종",
+  "어준서","여동욱","염승원","오석주","원성준","원종현",
+  "유정택","유토","윤석원","윤현","이강준","이명종",
+  "이승호","이원영","이주형","이준우","이태양","이태준",
+  "이형종","임병욱","임진묵","장재영","전준표","전태현",
+  "정다훈","정세영","정현우","조영건","조희성","주성원",
+  "주승빈","주승우","최용하","최우준","최재영","최주환",
+  "최현우","추재현","하영민","하현승","한민우","현빈","히우라"
+
 ];
 
-// 선수 선택 목록 만들기
 const select = document.getElementById("targetPlayer");
 
 lineup.forEach(player => {
@@ -294,27 +215,25 @@ lineup.forEach(player => {
   select.appendChild(option);
 });
 
-// 일반 뽑기 횟수
 let count = 0;
-
-// 자동 뽑기 타이머
 let autoTimer = null;
+
+// 횟수 업데이트
+function updateCount(amount) {
+  count += amount;
+  document.getElementById("count").textContent = count;
+}
 
 // 일반 랜덤 뽑기
 function pickPlayer() {
-
   if (autoTimer !== null) return;
 
-  const player = lineup[
-    Math.floor(Math.random() * lineup.length)
-  ];
+  const player = lineup[Math.floor(Math.random() * lineup.length)];
 
   document.getElementById("playerName").textContent = player;
   document.getElementById("autoCount").textContent = "";
 
-  count++;
-
-  document.getElementById("count").textContent = count;
+  updateCount(1);
 
   document.getElementById("pickButton").style.display = "none";
   document.getElementById("againButton").style.display = "inline-block";
@@ -322,7 +241,6 @@ function pickPlayer() {
 
 // 자동 랜덤 뽑기
 function startAutoPick() {
-
   if (autoTimer !== null) return;
 
   const target = select.value;
@@ -330,7 +248,6 @@ function startAutoPick() {
 
   const button = document.getElementById("autoButton");
   const status = document.getElementById("status");
-
   const pickButton = document.getElementById("pickButton");
   const againButton = document.getElementById("againButton");
 
@@ -338,29 +255,26 @@ function startAutoPick() {
 
   button.disabled = true;
   button.textContent = "돌리는 중...";
-
   pickButton.disabled = true;
   againButton.disabled = true;
 
   status.textContent = "목표 선수를 찾는 중...";
 
   autoTimer = setInterval(() => {
-
     round++;
 
-    const player = lineup[
-      Math.floor(Math.random() * lineup.length)
-    ];
-
+    const player = lineup[Math.floor(Math.random() * lineup.length)];
     document.getElementById("playerName").textContent = player;
 
     if (player === target) {
-
       clearInterval(autoTimer);
       autoTimer = null;
 
       document.getElementById("autoCount").textContent =
         `${round}회 만에 등장!`;
+
+      // 자동 뽑기 전체 횟수 합산
+      updateCount(round);
 
       button.disabled = false;
       button.textContent = "돌리기";
@@ -370,39 +284,33 @@ function startAutoPick() {
 
       status.textContent = `${target} 등장!`;
     }
-
   }, 50);
 }
 
 // 처음부터 다시하기
 function resetAll() {
-
-  // 자동 뽑기 중이었다면 중단
   if (autoTimer !== null) {
     clearInterval(autoTimer);
     autoTimer = null;
   }
 
-  // 횟수 초기화
   count = 0;
   document.getElementById("count").textContent = 0;
 
-  // 선수 이름 및 자동 결과 초기화
   document.getElementById("playerName").textContent = "?";
   document.getElementById("autoCount").textContent = "";
   document.getElementById("status").textContent = "";
 
-  // 일반 뽑기 버튼 초기화
   document.getElementById("pickButton").style.display = "inline-block";
   document.getElementById("againButton").style.display = "none";
 
   document.getElementById("pickButton").disabled = false;
   document.getElementById("againButton").disabled = false;
 
-  // 자동 뽑기 버튼 초기화
   document.getElementById("autoButton").disabled = false;
   document.getElementById("autoButton").textContent = "돌리기";
 }
+
 
 </script>
 
