@@ -1,99 +1,127 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>선수 랜덤 뽑기</title>
+<title>키움 선수 랜덤 뽑기</title>
 
 <style>
-    * {
-        box-sizing: border-box;
-    }
 
-    body {
-        margin: 0;
-        min-height: 100vh;
-        background: #f5f5f5;
-        font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+* {
+    box-sizing: border-box;
+}
 
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
 
-    .container {
-        width: 90%;
-        max-width: 430px;
-        text-align: center;
-    }
+    background: #f5f5f5;
 
-    h1 {
-        margin-bottom: 10px;
-    }
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans KR",
+        sans-serif;
 
-    /* 뽑은 횟수 */
-    .count {
-        font-size: 16px;
-        color: #777;
-        margin-bottom: 25px;
-    }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-    .count strong {
-        color: #111;
-    }
+.container {
+    width: 90%;
+    max-width: 430px;
 
-    /* 결과 카드 */
-    .card {
-        background: white;
-        border-radius: 20px;
-        padding: 45px 25px;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-    }
+    text-align: center;
+}
 
-    /* 선수 이름 */
-    #playerName {
-        font-size: 42px;
-        font-weight: bold;
-        min-height: 55px;
-        margin-bottom: 35px;
-    }
+h1 {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
 
-    /* 버튼 공통 */
-    button {
-        border: none;
-        border-radius: 12px;
-        padding: 14px 28px;
-        font-size: 17px;
-        font-weight: bold;
-        cursor: pointer;
-        margin: 5px;
-    }
+.count {
+    font-size: 16px;
+    color: #777;
 
-    button:active {
-        transform: scale(0.97);
-    }
+    margin-bottom: 25px;
+}
 
-    /* 처음 뽑기 */
-    #pickButton {
-        background: #111;
-        color: white;
-    }
+.count strong {
+    color: #111;
+}
 
-    /* 다시 뽑기 - 버건디 */
-    #againButton {
-        background: #800020;
-        color: white;
-        display: none;
-    }
+.card {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 45px 25px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+#playerName {
+    font-size: 42px;
+    font-weight: bold;
+
+    min-height: 55px;
+
+    margin-bottom: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 28px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin: 5px;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* 처음 뽑기 버튼 */
+
+#pickButton {
+    background: #111;
+    color: white;
+}
+
+/* 한 번 뽑은 뒤 사용하는 버튼 */
+
+#againButton {
+    background: #800020;
+    color: white;
+
+    display: none;
+}
+
 </style>
+
 </head>
+
 
 <body>
 
 <div class="container">
 
-    <h1>🎲 선수 랜덤 뽑기</h1>
+    <h1>🎲 키움 선수 랜덤 뽑기</h1>
 
     <div class="count">
         뽑은 횟수 <strong id="count">0</strong>회
@@ -103,11 +131,17 @@
 
         <div id="playerName">?</div>
 
-        <button id="pickButton" onclick="pickPlayer()">
+        <!-- 처음에는 랜덤 뽑기만 표시 -->
+        <button
+            id="pickButton"
+            onclick="pickPlayer()">
             랜덤 뽑기
         </button>
 
-        <button id="againButton" onclick="pickPlayer()">
+        <!-- 한 번 뽑으면 이것만 표시 -->
+        <button
+            id="againButton"
+            onclick="pickPlayer()">
             다시 뽑기
         </button>
 
@@ -119,10 +153,12 @@
 <script>
 
 /* ==========================================
-   여기다가 라인업을 넣으면 됨
+   키움 선수 랜덤 라인업
+   여기 이름을 추가/삭제하면 됨
 ========================================== */
 
 const lineup = [
+
     "김동규",
     "김동욱",
     "김서준",
@@ -135,24 +171,32 @@ const lineup = [
     "김인범",
     "김재웅",
     "김태언",
+
     "박윤성",
     "박정훈",
     "박준건",
     "박준현",
     "박지성",
     "박진형",
+
     "배동현",
     "백진수",
+
     "손현기",
     "손힘찬",
+
     "안우진",
     "알칸타라",
+
     "오석주",
     "오혜성",
+
     "원종현",
     "유토",
+
     "윤석원",
     "윤현",
+
     "이강준",
     "이명종",
     "이승재",
@@ -160,14 +204,20 @@ const lineup = [
     "이준우",
     "이태양",
     "이태준",
+
     "임진묵",
+
     "전준표",
+
     "정다훈",
     "정동준",
     "정세영",
     "정현우",
+
     "조영건",
+
     "최현우",
+
     "하영민",
     "한민우",
 
@@ -193,42 +243,65 @@ const lineup = [
     "이형종",
     "임병욱",
     "추재현",
-"하현승",
-"최우준",
-"김민준",
-"김정현",
-"박세준",
-"배정호",
-"김대승",
-"조희성",
-"김경록",
-"이원영",
-"김민서"
+
+    "하현승",
+    "최우준",
+    "김민준",
+    "김정현",
+    "박세준",
+    "배정호",
+    "김대승",
+    "조희성",
+    "김경록",
+    "이원영",
+    "김민서"
+
 ];
 
+
+/* 뽑은 횟수 */
 
 let count = 0;
 
 
+/* ==========================================
+   랜덤 뽑기 함수
+========================================== */
+
 function pickPlayer() {
 
-    // 랜덤으로 선수 선택
+    // 라인업에서 랜덤으로 한 명 선택
+
     const randomIndex =
         Math.floor(Math.random() * lineup.length);
 
-    const player = lineup[randomIndex];
+    const player =
+        lineup[randomIndex];
+
 
     // 선수 이름 표시
+
     document.getElementById("playerName")
         .textContent = player;
 
+
     // 뽑은 횟수 증가
+
     count++;
 
     document.getElementById("count")
         .textContent = count;
 
-    // 다시 뽑기 버튼 표시
+
+    /*
+       한 번이라도 뽑았으면
+       '랜덤 뽑기' 버튼은 숨기고
+       '다시 뽑기'만 표시
+    */
+
+    document.getElementById("pickButton")
+        .style.display = "none";
+
     document.getElementById("againButton")
         .style.display = "inline-block";
 }
@@ -236,4 +309,5 @@ function pickPlayer() {
 </script>
 
 </body>
+
 </html>
