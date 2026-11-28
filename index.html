@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,7 +8,9 @@
 <title>🎲 키움 선수 랜덤 뽑기</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -61,11 +64,10 @@ h1 {
 button {
   border: none;
   border-radius: 10px;
-  padding: 13px 15px;
-  font-size: 15px;
+  padding: 13px 20px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  white-space: nowrap;
 }
 
 #pickButton {
@@ -100,28 +102,19 @@ h2 {
   gap: 8px;
 }
 
-select, input {
-  min-width: 0;
+select {
   flex: 1;
-  width: 100%;
+  min-width: 0;
   padding: 12px 10px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 8px;
   background: white;
-  margin: 0;
   height: 46px;
 }
 
 #autoButton {
   background: #800020;
-  color: white;
-  min-width: 85px;
-  height: 46px;
-}
-
-#numberButton {
-  background: #222;
   color: white;
   min-width: 85px;
   height: 46px;
@@ -141,6 +134,11 @@ select, input {
   width: 100%;
   margin-top: 25px;
 }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 </style>
 </head>
 
@@ -148,68 +146,48 @@ select, input {
 
 <div class="container">
 
-<h1>🎲 키움 선수 랜덤 뽑기</h1>
+  <h1>🎲 키움 선수 랜덤 뽑기</h1>
 
-<div class="count">
-  뽑은 횟수 <strong id="count">0</strong>회
-</div>
+  <div class="count">
+    뽑은 횟수 <strong id="count">0</strong>회
+  </div>
 
-<div class="card">
-  <div id="playerName">?</div>
-  <div id="autoCount"></div>
+  <div class="card">
+    <div id="playerName">?</div>
+    <div id="autoCount"></div>
 
-  <button id="pickButton" onclick="pickPlayer()">
-    랜덤 뽑기
-  </button>
+    <button id="pickButton" onclick="pickPlayer()">
+      랜덤 뽑기
+    </button>
 
-  <button id="againButton" onclick="pickPlayer()">
-    다시 뽑기
-  </button>
-</div>
-
-<div class="auto-box">
-
-  <h2>자동 뽑기</h2>
-
-  <div class="control-row">
-    <select id="targetPlayer"></select>
-
-    <button id="autoButton" onclick="startAutoPick()">
-      돌리기
+    <button id="againButton" onclick="pickPlayer()">
+      다시 뽑기
     </button>
   </div>
 
-  <div id="status"></div>
+  <div class="auto-box">
+    <h2>자동 뽑기</h2>
 
-  <div style="height: 22px;"></div>
+    <div class="control-row">
+      <select id="targetPlayer"></select>
 
-  <h2>횟수 뽑기</h2>
+      <button id="autoButton" onclick="startAutoPick()">
+        돌리기
+      </button>
+    </div>
 
-  <div class="control-row">
-    <input
-      type="text"
-      id="numberInput"
-      inputmode="numeric"
-      pattern="[0-9]*"
-      placeholder="횟수 입력"
-      autocomplete="off"
-    >
-
-    <button id="numberButton" onclick="pickByNumber()">
-      돌리기
-    </button>
+    <div id="status"></div>
   </div>
 
-</div>
-
-<button id="resetButton" onclick="resetAll()">
-  처음부터 다시하기
-</button>
+  <button id="resetButton" onclick="resetAll()">
+    처음부터 다시하기
+  </button>
 
 </div>
 
 <script>
 
+// 선수 명단
 const lineup = [
   "권혁빈",
   "김건희",
@@ -306,10 +284,10 @@ const lineup = [
   "하영민",
   "하현승",
   "한민우",
-  "현빈",
-  "히우라"
+  "현빈"
 ];
 
+// 선수 선택 목록 만들기
 const select = document.getElementById("targetPlayer");
 
 lineup.forEach(player => {
@@ -322,33 +300,34 @@ lineup.forEach(player => {
 let count = 0;
 let autoTimer = null;
 
+// 전체 뽑은 횟수 업데이트
 function updateCount(amount) {
   count += amount;
   document.getElementById("count").textContent =
     count.toLocaleString();
 }
 
+// 랜덤 선수 선택
 function randomPlayer() {
   return lineup[Math.floor(Math.random() * lineup.length)];
 }
 
-function showResult(player, message) {
-  document.getElementById("playerName").textContent = player;
-  document.getElementById("autoCount").textContent = message;
-
-  document.getElementById("pickButton").style.display = "none";
-  document.getElementById("againButton").style.display = "inline-block";
-}
-
+// 일반 랜덤 뽑기
 function pickPlayer() {
   if (autoTimer !== null) return;
 
   const player = randomPlayer();
 
-  showResult(player, "");
+  document.getElementById("playerName").textContent = player;
+  document.getElementById("autoCount").textContent = "";
+
   updateCount(1);
+
+  document.getElementById("pickButton").style.display = "none";
+  document.getElementById("againButton").style.display = "inline-block";
 }
 
+// 자동 뽑기
 function startAutoPick() {
   if (autoTimer !== null) return;
 
@@ -357,15 +336,16 @@ function startAutoPick() {
 
   const button = document.getElementById("autoButton");
   const status = document.getElementById("status");
+  const pickButton = document.getElementById("pickButton");
+  const againButton = document.getElementById("againButton");
 
   document.getElementById("autoCount").textContent = "";
 
   button.disabled = true;
   button.textContent = "돌리는 중...";
 
-  document.getElementById("pickButton").disabled = true;
-  document.getElementById("againButton").disabled = true;
-  document.getElementById("numberButton").disabled = true;
+  pickButton.disabled = true;
+  againButton.disabled = true;
 
   status.textContent = "목표 선수를 찾는 중...";
 
@@ -373,6 +353,7 @@ function startAutoPick() {
     round++;
 
     const player = randomPlayer();
+
     document.getElementById("playerName").textContent = player;
 
     if (player === target) {
@@ -387,45 +368,12 @@ function startAutoPick() {
       button.disabled = false;
       button.textContent = "돌리기";
 
-      document.getElementById("pickButton").disabled = false;
-      document.getElementById("againButton").disabled = false;
-      document.getElementById("numberButton").disabled = false;
+      pickButton.disabled = false;
+      againButton.disabled = false;
 
       status.textContent = `${target} 등장!`;
     }
   }, 50);
-}
-
-// 횟수 뽑기
-function pickByNumber() {
-  if (autoTimer !== null) return;
-
-  const input = document.getElementById("numberInput");
-  const rounds = Number(input.value.trim());
-
-  if (
-    input.value.trim() === "" ||
-    !Number.isSafeInteger(rounds) ||
-    rounds < 1
-  ) {
-    alert("1 이상의 숫자를 입력해 주세요!");
-    return;
-  }
-
-  let result = "";
-
-  for (let i = 0; i < rounds; i++) {
-    result = randomPlayer();
-  }
-
-  showResult(
-    result,
-    `${rounds.toLocaleString()}회째 결과!`
-  );
-
-  updateCount(rounds);
-
-  document.getElementById("status").textContent = "";
 }
 
 // 처음부터 다시하기
@@ -441,7 +389,6 @@ function resetAll() {
   document.getElementById("playerName").textContent = "?";
   document.getElementById("autoCount").textContent = "";
   document.getElementById("status").textContent = "";
-  document.getElementById("numberInput").value = "";
 
   document.getElementById("pickButton").style.display = "inline-block";
   document.getElementById("againButton").style.display = "none";
@@ -451,8 +398,6 @@ function resetAll() {
 
   document.getElementById("autoButton").disabled = false;
   document.getElementById("autoButton").textContent = "돌리기";
-
-  document.getElementById("numberButton").disabled = false;
 }
 
 </script>
