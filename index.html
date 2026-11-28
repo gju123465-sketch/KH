@@ -1,129 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>키움 선수 랜덤 뽑기</title>
+<title>🎲 키움 선수 랜덤 뽑기</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #f5f5f5;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  padding: 30px 15px;
+  padding: 25px 15px;
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #222;
 }
 
 .container {
-  width: 100%;
-  max-width: 430px;
-  margin: auto;
-  text-align: center;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
 h1 {
-  font-size: 27px;
+  font-size: 25px;
+  margin-bottom: 25px;
 }
 
 .count {
-  color: #777;
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 35px 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
   margin-bottom: 20px;
 }
 
-.count strong {
-  color: #111;
-}
-
-.card, .auto-box {
-  background: white;
-  border-radius: 20px;
-  padding: 35px 20px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-}
-
 #playerName {
-  font-size: 40px;
+  font-size: 34px;
   font-weight: bold;
-  min-height: 55px;
+  min-height: 45px;
+  margin-bottom: 10px;
+  word-break: keep-all;
 }
 
 #autoCount {
-  font-size: 20px;
   color: #800020;
   font-weight: bold;
-  margin: 12px 0 25px;
+  font-size: 17px;
+  min-height: 22px;
+  margin-bottom: 15px;
 }
 
 button {
   border: none;
-  border-radius: 12px;
-  padding: 14px 25px;
-  font-size: 16px;
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  margin: 5px;
+  white-space: nowrap;
 }
 
 #pickButton {
   background: #111;
   color: white;
+  width: 100%;
 }
 
 #againButton {
   background: #800020;
   color: white;
+  width: 100%;
   display: none;
 }
 
 .auto-box {
-  margin-top: 20px;
-}
-
-.auto-box h2 {
-  font-size: 20px;
-}
-
-.auto-select {
-  display: flex;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-select {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 16px;
   background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 18px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+select, input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  padding: 12px 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  margin: 0;
+  height: 46px;
 }
 
 #autoButton {
   background: #800020;
   color: white;
-  margin: 0;
+  min-width: 85px;
+  height: 46px;
 }
 
-#autoButton:disabled {
-  opacity: 0.5;
+#numberButton {
+  background: #222;
+  color: white;
+  min-width: 85px;
+  height: 46px;
 }
 
 #status {
-  margin-top: 15px;
+  margin-top: 12px;
   font-size: 14px;
   color: #800020;
+  font-weight: bold;
+  min-height: 18px;
 }
 
 #resetButton {
   background: #ddd;
   color: #333;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 25px;
 }
 </style>
 </head>
@@ -132,78 +148,166 @@ select {
 
 <div class="container">
 
-  <h1>🎲 키움 선수 랜덤 뽑기</h1>
+<h1>🎲 키움 선수 랜덤 뽑기</h1>
 
-  <div class="count">
-    뽑은 횟수 <strong id="count">0</strong>회
-  </div>
+<div class="count">
+  뽑은 횟수 <strong id="count">0</strong>회
+</div>
 
-  <div class="card">
+<div class="card">
+  <div id="playerName">?</div>
+  <div id="autoCount"></div>
 
-    <div id="playerName">?</div>
-
-    <div id="autoCount"></div>
-
-    <button id="pickButton" onclick="pickPlayer()">
-      랜덤 뽑기
-    </button>
-
-    <button id="againButton" onclick="pickPlayer()">
-      다시 뽑기
-    </button>
-
-  </div>
-
-  <div class="auto-box">
-
-    <h2>자동 뽑기</h2>
-
-    <div style="font-size:14px;color:#888;">
-      원하는 선수를 선택하고 돌리기를 누르세요.
-    </div>
-
-    <div class="auto-select">
-
-      <select id="targetPlayer"></select>
-
-      <button id="autoButton" onclick="startAutoPick()">
-        돌리기
-      </button>
-
-    </div>
-
-    <div id="status"></div>
-
-  </div>
-
-  <button id="resetButton" onclick="resetAll()">
-    처음부터 다시하기
+  <button id="pickButton" onclick="pickPlayer()">
+    랜덤 뽑기
   </button>
+
+  <button id="againButton" onclick="pickPlayer()">
+    다시 뽑기
+  </button>
+</div>
+
+<div class="auto-box">
+
+  <h2>자동 뽑기</h2>
+
+  <div class="control-row">
+    <select id="targetPlayer"></select>
+
+    <button id="autoButton" onclick="startAutoPick()">
+      돌리기
+    </button>
+  </div>
+
+  <div id="status"></div>
+
+  <div style="height: 22px;"></div>
+
+  <h2>횟수 뽑기</h2>
+
+  <div class="control-row">
+    <input
+      type="text"
+      id="numberInput"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      placeholder="횟수 입력"
+      autocomplete="off"
+    >
+
+    <button id="numberButton" onclick="pickByNumber()">
+      돌리기
+    </button>
+  </div>
+
+</div>
+
+<button id="resetButton" onclick="resetAll()">
+  처음부터 다시하기
+</button>
 
 </div>
 
 <script>
 
-// 선수 목록
-
 const lineup = [
-  "권혁빈","김건희","김경록","김대승","김동규","김동욱",
-  "김동헌","김동혁","김민서","김민준","김서준","김선기",
-  "김성민","김성진","김시앙","김웅빈","김유빈","김윤하",
-  "김인범","김재웅","김재현","김정현","김주영","김지석",
-  "김지성","김태언","김태진","김해찬","데이비슨","박성빈",
-  "박세준","박수종","박병호","박정훈","박주홍","박준건",
-  "박준현","박지성","박진형","박찬혁","박채울","박한결",
-  "배동현","배정호","백진수","서건창","서유신","손현기",
-  "손힘찬","송지후","안우진","안치홍","알칸타라","양현종",
-  "어준서","여동욱","염승원","오석주","원성준","원종현",
-  "유정택","유토","윤석원","윤현","이강준","이명종",
-  "이승호","이원영","이주형","이준우","이태양","이태준",
-  "이형종","임병욱","임진묵","장재영","전준표","전태현",
-  "정다훈","정세영","정현우","조영건","조희성","주성원",
-  "주승빈","주승우","최용하","최우준","최재영","최주환",
-  "최현우","추재현","하영민","하현승","한민우","현빈","히우라"
-
+  "권혁빈",
+  "김건희",
+  "김경록",
+  "김대승",
+  "김동규",
+  "김동욱",
+  "김동헌",
+  "김동혁",
+  "김민서",
+  "김민준",
+  "김서준",
+  "김선기",
+  "김성민",
+  "김성진",
+  "김시앙",
+  "김웅빈",
+  "김유빈",
+  "김윤하",
+  "김인범",
+  "김재웅",
+  "김재현",
+  "김정현",
+  "김주영",
+  "김지석",
+  "김지성",
+  "김태언",
+  "김태진",
+  "김해찬",
+  "데이비슨",
+  "박성빈",
+  "박세준",
+  "박수종",
+  "박병호",
+  "박정훈",
+  "박주홍",
+  "박준건",
+  "박준현",
+  "박지성",
+  "박진형",
+  "박찬혁",
+  "박채울",
+  "박한결",
+  "배동현",
+  "배정호",
+  "백진수",
+  "서건창",
+  "서유신",
+  "손현기",
+  "손힘찬",
+  "송지후",
+  "안우진",
+  "안치홍",
+  "알칸타라",
+  "양현종",
+  "어준서",
+  "여동욱",
+  "염승원",
+  "오석주",
+  "원성준",
+  "원종현",
+  "유정택",
+  "유토",
+  "윤석원",
+  "윤현",
+  "이강준",
+  "이명종",
+  "이승호",
+  "이원영",
+  "이주형",
+  "이준우",
+  "이태양",
+  "이태준",
+  "이형종",
+  "임병욱",
+  "임진묵",
+  "장재영",
+  "전준표",
+  "전태현",
+  "정다훈",
+  "정세영",
+  "정현우",
+  "조영건",
+  "조희성",
+  "주성원",
+  "주승빈",
+  "주승우",
+  "최용하",
+  "최우준",
+  "최재영",
+  "최주환",
+  "최현우",
+  "추재현",
+  "하영민",
+  "하현승",
+  "한민우",
+  "현빈",
+  "히우라"
 ];
 
 const select = document.getElementById("targetPlayer");
@@ -218,28 +322,33 @@ lineup.forEach(player => {
 let count = 0;
 let autoTimer = null;
 
-// 횟수 업데이트
 function updateCount(amount) {
   count += amount;
-  document.getElementById("count").textContent = count;
+  document.getElementById("count").textContent =
+    count.toLocaleString();
 }
 
-// 일반 랜덤 뽑기
-function pickPlayer() {
-  if (autoTimer !== null) return;
+function randomPlayer() {
+  return lineup[Math.floor(Math.random() * lineup.length)];
+}
 
-  const player = lineup[Math.floor(Math.random() * lineup.length)];
-
+function showResult(player, message) {
   document.getElementById("playerName").textContent = player;
-  document.getElementById("autoCount").textContent = "";
-
-  updateCount(1);
+  document.getElementById("autoCount").textContent = message;
 
   document.getElementById("pickButton").style.display = "none";
   document.getElementById("againButton").style.display = "inline-block";
 }
 
-// 자동 랜덤 뽑기
+function pickPlayer() {
+  if (autoTimer !== null) return;
+
+  const player = randomPlayer();
+
+  showResult(player, "");
+  updateCount(1);
+}
+
 function startAutoPick() {
   if (autoTimer !== null) return;
 
@@ -248,22 +357,22 @@ function startAutoPick() {
 
   const button = document.getElementById("autoButton");
   const status = document.getElementById("status");
-  const pickButton = document.getElementById("pickButton");
-  const againButton = document.getElementById("againButton");
 
   document.getElementById("autoCount").textContent = "";
 
   button.disabled = true;
   button.textContent = "돌리는 중...";
-  pickButton.disabled = true;
-  againButton.disabled = true;
+
+  document.getElementById("pickButton").disabled = true;
+  document.getElementById("againButton").disabled = true;
+  document.getElementById("numberButton").disabled = true;
 
   status.textContent = "목표 선수를 찾는 중...";
 
   autoTimer = setInterval(() => {
     round++;
 
-    const player = lineup[Math.floor(Math.random() * lineup.length)];
+    const player = randomPlayer();
     document.getElementById("playerName").textContent = player;
 
     if (player === target) {
@@ -271,20 +380,52 @@ function startAutoPick() {
       autoTimer = null;
 
       document.getElementById("autoCount").textContent =
-        `${round}회 만에 등장!`;
+        `${round.toLocaleString()}회 만에 등장!`;
 
-      // 자동 뽑기 전체 횟수 합산
       updateCount(round);
 
       button.disabled = false;
       button.textContent = "돌리기";
 
-      pickButton.disabled = false;
-      againButton.disabled = false;
+      document.getElementById("pickButton").disabled = false;
+      document.getElementById("againButton").disabled = false;
+      document.getElementById("numberButton").disabled = false;
 
       status.textContent = `${target} 등장!`;
     }
   }, 50);
+}
+
+// 횟수 뽑기
+function pickByNumber() {
+  if (autoTimer !== null) return;
+
+  const input = document.getElementById("numberInput");
+  const rounds = Number(input.value.trim());
+
+  if (
+    input.value.trim() === "" ||
+    !Number.isSafeInteger(rounds) ||
+    rounds < 1
+  ) {
+    alert("1 이상의 숫자를 입력해 주세요!");
+    return;
+  }
+
+  let result = "";
+
+  for (let i = 0; i < rounds; i++) {
+    result = randomPlayer();
+  }
+
+  showResult(
+    result,
+    `${rounds.toLocaleString()}회째 결과!`
+  );
+
+  updateCount(rounds);
+
+  document.getElementById("status").textContent = "";
 }
 
 // 처음부터 다시하기
@@ -295,11 +436,12 @@ function resetAll() {
   }
 
   count = 0;
-  document.getElementById("count").textContent = 0;
 
+  document.getElementById("count").textContent = "0";
   document.getElementById("playerName").textContent = "?";
   document.getElementById("autoCount").textContent = "";
   document.getElementById("status").textContent = "";
+  document.getElementById("numberInput").value = "";
 
   document.getElementById("pickButton").style.display = "inline-block";
   document.getElementById("againButton").style.display = "none";
@@ -309,8 +451,9 @@ function resetAll() {
 
   document.getElementById("autoButton").disabled = false;
   document.getElementById("autoButton").textContent = "돌리기";
-}
 
+  document.getElementById("numberButton").disabled = false;
+}
 
 </script>
 
