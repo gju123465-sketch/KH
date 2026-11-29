@@ -70,6 +70,11 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 #pickButton {
   background: #111;
   color: white;
@@ -134,11 +139,6 @@ select {
   width: 100%;
   margin-top: 25px;
 }
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 </style>
 </head>
 
@@ -153,7 +153,9 @@ button:disabled {
   </div>
 
   <div class="card">
+
     <div id="playerName">?</div>
+
     <div id="autoCount"></div>
 
     <button id="pickButton" onclick="pickPlayer()">
@@ -163,31 +165,52 @@ button:disabled {
     <button id="againButton" onclick="pickPlayer()">
       다시 뽑기
     </button>
+
   </div>
 
+
+  <!-- 자동 뽑기 -->
+
   <div class="auto-box">
+
     <h2>자동 뽑기</h2>
 
     <div class="control-row">
+
       <select id="targetPlayer"></select>
 
-      <button id="autoButton" onclick="startAutoPick()">
+      <button
+        id="autoButton"
+        onclick="startAutoPick()"
+      >
         돌리기
       </button>
+
     </div>
 
     <div id="status"></div>
+
   </div>
 
-  <button id="resetButton" onclick="resetAll()">
+
+  <!-- 처음부터 다시하기 -->
+
+  <button
+    id="resetButton"
+    onclick="resetAll()"
+  >
     처음부터 다시하기
   </button>
 
 </div>
 
+
 <script>
 
-// 선수 명단
+/* ==========================================
+   선수 명단
+========================================== */
+
 const lineup = [
   "권혁빈",
   "김건희",
@@ -236,7 +259,6 @@ const lineup = [
   "백진수",
   "서건창",
   "서유신",
-  "설종진",
   "손현기",
   "손힘찬",
   "송지후",
@@ -251,6 +273,7 @@ const lineup = [
   "원성준",
   "원종현",
   "유정택",
+  "유토",
   "윤석원",
   "윤현",
   "이강준",
@@ -269,7 +292,6 @@ const lineup = [
   "전태현",
   "정다훈",
   "정세영",
-  "정철원",
   "정현우",
   "조영건",
   "조희성",
@@ -285,63 +307,121 @@ const lineup = [
   "하영민",
   "하현승",
   "한민우",
-  "현빈",
-  "히우라"
+  "현빈"
 ];
 
-// 선수 선택 목록 만들기
+
+/* ==========================================
+   선수 선택 목록 만들기
+========================================== */
+
 const select = document.getElementById("targetPlayer");
 
 lineup.forEach(player => {
+
   const option = document.createElement("option");
+
   option.value = player;
   option.textContent = player;
+
   select.appendChild(option);
+
 });
+
+
+/* ==========================================
+   변수
+========================================== */
 
 let count = 0;
 let autoTimer = null;
 
-// 전체 뽑은 횟수 업데이트
+
+/* ==========================================
+   전체 횟수 업데이트
+========================================== */
+
 function updateCount(amount) {
+
   count += amount;
+
   document.getElementById("count").textContent =
     count.toLocaleString();
+
 }
 
-// 랜덤 선수 선택
+
+/* ==========================================
+   랜덤 선수 선택
+========================================== */
+
 function randomPlayer() {
-  return lineup[Math.floor(Math.random() * lineup.length)];
+
+  return lineup[
+    Math.floor(Math.random() * lineup.length)
+  ];
+
 }
 
-// 일반 랜덤 뽑기
+
+/* ==========================================
+   일반 랜덤 뽑기
+========================================== */
+
 function pickPlayer() {
-  if (autoTimer !== null) return;
+
+  if (autoTimer !== null) {
+    return;
+  }
 
   const player = randomPlayer();
 
-  document.getElementById("playerName").textContent = player;
-  document.getElementById("autoCount").textContent = "";
+  document.getElementById("playerName").textContent =
+    player;
+
+  document.getElementById("autoCount").textContent =
+    "";
 
   updateCount(1);
 
-  document.getElementById("pickButton").style.display = "none";
-  document.getElementById("againButton").style.display = "inline-block";
+  document.getElementById("pickButton").style.display =
+    "none";
+
+  document.getElementById("againButton").style.display =
+    "inline-block";
+
 }
 
-// 자동 뽑기
+
+/* ==========================================
+   자동 뽑기
+========================================== */
+
 function startAutoPick() {
-  if (autoTimer !== null) return;
+
+  if (autoTimer !== null) {
+    return;
+  }
 
   const target = select.value;
+
   let round = 0;
 
-  const button = document.getElementById("autoButton");
-  const status = document.getElementById("status");
-  const pickButton = document.getElementById("pickButton");
-  const againButton = document.getElementById("againButton");
+  const button =
+    document.getElementById("autoButton");
 
-  document.getElementById("autoCount").textContent = "";
+  const status =
+    document.getElementById("status");
+
+  const pickButton =
+    document.getElementById("pickButton");
+
+  const againButton =
+    document.getElementById("againButton");
+
+
+  document.getElementById("autoCount").textContent =
+    "";
 
   button.disabled = true;
   button.textContent = "돌리는 중...";
@@ -349,23 +429,40 @@ function startAutoPick() {
   pickButton.disabled = true;
   againButton.disabled = true;
 
-  status.textContent = "목표 선수를 찾는 중...";
+  status.textContent =
+    "목표 선수를 찾는 중...";
+
 
   autoTimer = setInterval(() => {
+
     round++;
+
+    /*
+      자동 뽑기 진행 중에도
+      위의 전체 뽑은 횟수가 실시간으로 증가
+    */
+    count++;
+
+    document.getElementById("count").textContent =
+      count.toLocaleString();
+
 
     const player = randomPlayer();
 
-    document.getElementById("playerName").textContent = player;
+    document.getElementById("playerName").textContent =
+      player;
+
 
     if (player === target) {
+
       clearInterval(autoTimer);
+
       autoTimer = null;
+
 
       document.getElementById("autoCount").textContent =
         `${round.toLocaleString()}회 만에 등장!`;
 
-      updateCount(round);
 
       button.disabled = false;
       button.textContent = "돌리기";
@@ -373,33 +470,67 @@ function startAutoPick() {
       pickButton.disabled = false;
       againButton.disabled = false;
 
-      status.textContent = `${target} 등장!`;
+      status.textContent =
+        `${target} 등장!`;
+
     }
+
   }, 50);
+
 }
 
-// 처음부터 다시하기
+
+/* ==========================================
+   처음부터 다시하기
+========================================== */
+
 function resetAll() {
+
   if (autoTimer !== null) {
+
     clearInterval(autoTimer);
+
     autoTimer = null;
+
   }
+
 
   count = 0;
 
-  document.getElementById("count").textContent = "0";
-  document.getElementById("playerName").textContent = "?";
-  document.getElementById("autoCount").textContent = "";
-  document.getElementById("status").textContent = "";
 
-  document.getElementById("pickButton").style.display = "inline-block";
-  document.getElementById("againButton").style.display = "none";
+  document.getElementById("count").textContent =
+    "0";
 
-  document.getElementById("pickButton").disabled = false;
-  document.getElementById("againButton").disabled = false;
+  document.getElementById("playerName").textContent =
+    "?";
 
-  document.getElementById("autoButton").disabled = false;
-  document.getElementById("autoButton").textContent = "돌리기";
+  document.getElementById("autoCount").textContent =
+    "";
+
+  document.getElementById("status").textContent =
+    "";
+
+
+  document.getElementById("pickButton").style.display =
+    "inline-block";
+
+  document.getElementById("againButton").style.display =
+    "none";
+
+
+  document.getElementById("pickButton").disabled =
+    false;
+
+  document.getElementById("againButton").disabled =
+    false;
+
+
+  document.getElementById("autoButton").disabled =
+    false;
+
+  document.getElementById("autoButton").textContent =
+    "돌리기";
+
 }
 
 </script>
